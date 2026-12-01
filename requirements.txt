@@ -1,0 +1,12 @@
+pyrogram
+tgcrypto
+pymongo
+motor
+python-dotenv
+fastapi
+uvicorn
+gunicorn
+requests
+aiohttp
+pytz
+Pillow
