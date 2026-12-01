@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: rename-duplicate-bot
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: TELEGRAM_API
+        sync: false
+      - key: TELEGRAM_HASH
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: BASE_URL
+        sync: false
+      - key: UPSTREAM_REPO
+        sync: false
+      - key: UPSTREAM_BRANCH
+        value: master
+      - key: UPDATE_PKGS
+        value: "False"
