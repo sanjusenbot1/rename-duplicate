@@ -17,6 +17,11 @@ if [[ "${RUN_UPDATE_SCRIPT:-false}" == "true" ]]; then
     "$PYTHON" update.py
 fi
 
-echo "Starting Telegram Bot..."
+if [[ -z "${BOT_TOKEN:-}" ]]; then
+    echo "ERROR: BOT_TOKEN NOT AVAILABLE IN CONTAINER"
+else
+    echo "SUCCESS: BOT_TOKEN AVAILABLE"
+    echo "Token length: ${#BOT_TOKEN}"
+fi
 
 exec "$PYTHON" -m bot
