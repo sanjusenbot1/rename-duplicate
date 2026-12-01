@@ -4,8 +4,10 @@ set -euo pipefail
 
 PYTHON="/zakevenv/bin/python"
 
+echo "Checking Python environment..."
+
 if [[ ! -x "$PYTHON" ]]; then
-    echo "ERROR: Python environment not found: $PYTHON"
+    echo "ERROR: Python not found at $PYTHON"
     exit 1
 fi
 
@@ -14,5 +16,7 @@ fi
 if [[ "${RUN_UPDATE_SCRIPT:-false}" == "true" ]]; then
     "$PYTHON" update.py
 fi
+
+echo "Starting Telegram Bot..."
 
 exec "$PYTHON" -m bot
